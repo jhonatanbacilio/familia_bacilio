@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Producto | Coliseum</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4 shadow-sm" style="border-radius: 0;">
+                    <h3 class="text-center fw-bold mb-4">NUEVO PRODUCTO COLISEUM</h3>
+                    
+                    <form action="/admin/saveProduct" method="post" enctype="multipart/form-data">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">TÍTULO DEL PRODUCTO</label>
+                                <input type="text" name="titulo" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">CATEGORÍA</label>
+                                <select name="categoria" class="form-control" required>
+                                    <option value="">--Seleccionar--</option>
+                                    <option th:each="c:${categories}" th:value="${c.nombre}">[[${c.nombre}]]</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">PRECIO (S/)</label>
+                                <input type="number" step="0.01" name="precio" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">STOCK DISPONIBLE</label>
+                                <input type="number" name="stock" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">DESCRIPCIÓN</label>
+                            <textarea name="descripcion" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">IMAGEN DEL PRODUCTO</label>
+                            <input type="file" name="file" class="form-control" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100 fw-bold">GUARDAR PRODUCTO EN INVENTARIO</button>
+                    </form>
+                    <a th:href="@{/admin/}" class="btn btn-link w-100 text-dark mt-2 text-decoration-none">Volver al Panel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

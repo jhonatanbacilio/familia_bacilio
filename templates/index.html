@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Coliseum | Familia Bacilio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="/">COLISEUM</a>
+            <div class="d-flex">
+                <a th:href="@{/login}" class="btn btn-outline-light me-2">Iniciar Sesión</a>
+                <a th:href="@{/user/register}" class="btn btn-light">Registrarse</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h4 class="fw-bold mb-3">CATEGORÍAS</h4>
+        <div class="row mb-5">
+            <div th:each="c:${categorias}" class="col-md-2 text-center">
+                <div class="card border-0 shadow-sm p-2">
+                    <img th:src="@{'/img/category_img/'+${c.nombreImagen}}" class="rounded-circle mx-auto" width="80px" height="80px">
+                    <p class="small fw-bold mt-2" th:text="${c.nombre}"></p>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="fw-bold mb-3">NUESTROS PRODUCTOS</h4>
+        <div class="row">
+            <div th:each="p:${productos}" class="col-md-3 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img th:src="@{'/img/product_img/'+${p.imagen}}" class="card-img-top" height="200px" style="object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h6 class="fw-bold" th:text="${p.titulo}"></h6>
+                        <p class="text-muted small" th:text="${p.categoria}"></p>
+                        <div class="d-flex justify-content-center align-items-center">
+                            <span class="text-danger fw-bold me-2">S/ [[${p.precioDescuento}]]</span>
+                            <span th:if="${p.descuento > 0}" class="text-decoration-line-through small text-muted">S/ [[${p.precio}]]</span>
+                        </div>
+                        <a th:href="@{'/product/'+${p.id}}" class="btn btn-dark btn-sm w-100 mt-3">VER DETALLE</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
